@@ -1,6 +1,6 @@
 # Untidy Release Readiness Checklist
 
-_Last updated: 2026-06-17_
+_Last updated: 2026-11-12 (publication policy; historical QA evidence retained)_
 
 ## Purpose
 
@@ -17,7 +17,7 @@ Release readiness means:
 
 ## Current release posture
 
-**Status:** Emulator/professional gate passed; public/beta release is blocked only on physical Wear OS validation (#33) or explicit non-public-beta deferral.
+**Status:** The signed-APK publishing workflow remains enabled for version tags. Release readiness is still subject to the QA decisions below; see [releasing.md](releasing.md) for workflow behavior and the credential-authorization caveat.
 
 **Offline/download release decision:** #11 / UNTIDY-011 is closed as a completed capability spike, and the sanctioned `usage=DOWNLOAD` proof line has advanced through the single-track offline MVP. Offline/download is no longer a categorical permission blocker. The remaining release decision is narrower: whether the current single-track Downloads shelf/remove/fallback/settings implementation is accepted for beta, or whether album/playlist collection downloads and real-watch offline validation are deferred.
 
@@ -164,7 +164,7 @@ Use `docs/ux/wear-os-ux-walkthrough-2026-06-17.md` as the baseline.
 
 ### 8. Security/privacy/account safety
 
-- [x] No secrets are committed or logged in artifacts in reviewed release/proof artifacts.
+- [ ] Make and document the provider-authorization decision for the obfuscated first-party device-login credential before release. Previous artifact checks do not establish credential confidentiality in APKs.
 - [x] Live TIDAL library mutations are limited to approved test/faux playlist behavior.
 - [x] Created test playlists are preserved; local downloaded content deletion is allowed and remote TIDAL deletion is not introduced.
 - [x] Exported service posture is documented (#17).
@@ -198,6 +198,10 @@ Evidence reviewed:
 ```
 
 ## Current recommended next steps
+
+The publishing workflow remains enabled throughout these QA steps. Use the
+checklist to record the release decision, including the credential-authorization
+caveat documented in [releasing.md](releasing.md).
 
 1. Run the final full Gradle gate and release-readiness emulator sweep against the selected release scope.
 2. Decide whether real-watch validation is required before public beta or record it as an explicit non-public-beta deferral in #15.
